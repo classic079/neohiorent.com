@@ -1,160 +1,90 @@
-# NEO Rental Agent - Website
+# NEO Rental Agent
 
-## Overview
-Static HTML website for NEO Rental Agent - a full-service property management and real estate brokerage in Northeast Ohio.
+Marketing site for [NEO Rental Agent](https://neohiorent.com), a property management firm and real estate brokerage in Northeast Ohio. The pages are written for landlords who want one local team to buy, manage, and sell rental property, and for tenants looking for listings, applications, rent payment, and maintenance.
 
-- **Production:** https://neohiorent.com
-- **Business:** Property management, real estate brokerage (buy/sell/manage)
-- **Service Area:** Lorain, Cleveland, Akron, Elyria, Medina, Sandusky counties
+**Live site:** [https://neohiorent.com](https://neohiorent.com)
 
-## Hosting
-- **Provider:** Hostinger (same account as amherstarmory.com)
-- **SSH Access:** `ssh -p 65002 u582515363@82.29.199.16`
-- **Web Root:** `~/domains/neohiorent.com/public_html/`
+The production URL is the one hardcoded in the HTML. On 6 Dec 2026 that host responded and identified itself as NEO Rental Agent. Its homepage title (`Homes for Rent & Property Management in Northeast Ohio`) does not match `index.html` in this repository, so treat this tree as the source snapshot, not a byte-for-byte copy of what is deployed.
 
-## Site Structure
+## Screenshots
 
-### Pages
-| Page | File | Description |
-|------|------|-------------|
-| Home | `index.html` | Hero, services overview, stats, map |
-| For Landlords | `landlords.html` | Property management services, consultation form |
-| Available Rentals | `available-rentals.html` | Links to ManageBuilding portal |
-| Tenants | `tenants.html` | Tenant resources, pay rent, maintenance |
-| About | `about.html` | Company history, team info |
-| Contact | `contact.html` | Contact form, office info, map |
-| FAQ | `faq.html` | Frequently asked questions |
+Rendered locally from this repository.
 
-### Location Pages (SEO)
-- `property-management-lorain-ohio.html`
-- `property-management-cleveland-ohio.html`
-- `property-management-akron-ohio.html`
-- `property-management-elyria-ohio.html`
-- `property-management-medina-ohio.html`
-- `property-management-sandusky-ohio.html`
+![Homepage](docs/homepage.png)
 
-### Assets
-```
-/css/
-  styles.css        - Main stylesheet
-/js/
-  main.js           - JavaScript functionality
-/images/
-  [various images]  - Site images
-```
+![Landlord services](docs/landlords.png)
 
-### SEO Files
-- `robots.txt` - Search engine crawler rules
-- `sitemap.xml` - XML sitemap for search engines
-- `llms.txt` - LLM context file for AI crawlers
+![Homepage on a phone-width viewport](docs/homepage-mobile.png)
 
-## Contact Form
+## What the site includes
 
-### Configuration
-- **File:** `send-email.php`
-- **Current Recipient:** `john@h8s.us` (testing)
-- **Production Recipient:** `Kstrader@neorentalagent.com`
+- **Home** (`index.html`) introduces the buy / manage / sell pitch, six services (acquisition, tenant screening, rent collection, maintenance, financial reporting, and sales), and a Lorain County map embed.
+- **For landlords** (`landlords.html`) describes the management offer and posts a consultation form to `send-email.php`.
+- **Available rentals** (`available-rentals.html`) sends prospects to the firm's ManageBuilding portal for listings and applications.
+- **Tenants** (`tenants.html`) links out to pay rent and request maintenance on that same portal.
+- **About** (`about.html`) tells the company story. The page says the firm was founded in 1998. The people named there are Kim Strader and Mike Allen.
+- **Contact** (`contact.html`) shows the published office at 1927 Cooper Foster Park Rd, Amherst, OH 44001, the office phone, and a general contact form.
+- **FAQ** (`faq.html`) covers services, screening, buying and selling, and maintenance. Questions open and close in the browser.
+- **City pages** for Lorain, Cleveland, Akron, Elyria, Medina, and Sandusky.
+- **Discovery files:** `robots.txt`, `sitemap.xml`, and `llms.txt` (a short brief for AI crawlers). JSON-LD on the pages marks the business up as a real estate agent.
 
-### Form Fields
-- Name (required)
-- Email (required)
-- Phone (required)
-- Type (Property Owner, Prospective Tenant, Current Tenant, Other)
-- Message (required)
+The office phone, street address, and staff emails on those pages are the firm's published contact details.
 
-### To Change Email Recipient
-```bash
-ssh -p 65002 u582515363@82.29.199.16
-nano ~/domains/neohiorent.com/public_html/send-email.php
-# Edit the $to_email variable on line 15
-```
+## Tech stack
 
-## External Integrations
+- Hand-written HTML
+- One stylesheet, `css/styles.css` (no CSS framework)
+- Vanilla JavaScript in `js/main.js` for the mobile nav, header scroll state, FAQ accordion, form checks, and a small scroll animation
+- Google Fonts: DM Serif Display and DM Sans
+- PHP only for the two forms (`send-email.php` uses `mail()`)
+- No package manager, bundler, or build step
 
-### AppFolio (NEW - Migrating from ManageBuilding)
-**STATUS: PENDING - Need URLs from Mike**
+## Run it locally
 
-NEO Rental Agent has moved to AppFolio. Need to get the following URLs from Mike:
-- **Tenant Portal URL** - Usually `https://[companyname].appfolio.com/connect`
-- **Available Rentals/Listings URL** - For prospective tenants
-- **Online Application URL** - For new tenant applications
-
-### ManageBuilding (OLD - TO BE REPLACED)
-~~- **Available Rentals:** https://neorentalagent.managebuilding.com/Resident/Public/Rentals~~
-~~- **Apply Online:** https://neorentalagent.managebuilding.com/Resident/rental-application/new~~
-~~- **Pay Rent:** https://neorentalagent.managebuilding.com/Resident/public/home~~
-~~- **Maintenance:** https://neorentalagent.managebuilding.com/Resident/public/home~~
-
-### Files to Update After Getting AppFolio URLs
-1. `available-rentals.html` - Update rental listing links
-2. `tenants.html` - Update pay rent & maintenance links
-3. `index.html` - Update any portal links on homepage
-4. `landlords.html` - Check for any tenant portal references
-
-### Google Business Profile
-- **Status:** Being claimed by team member (da...@...)
-- **Current Rating:** 1.0 (1 review) - needs attention
-- **Address:** 1927 Cooper Foster Park Rd Suite A, Amherst, OH 44001
-
-## Changelog
-
-### 2024-12-04 - Contact Form & Documentation
-- Changed contact form email to `john@h8s.us` for testing
-- Created README documentation
-- Synced server files to local project folder
-
-### 2024-12-04 - Initial Site Build
-- Created responsive static HTML website
-- Built all main pages (Home, Landlords, Tenants, About, Contact, FAQ)
-- Created location-specific SEO pages for major cities
-- Implemented contact form with PHP email handler
-- Added Google Maps embed
-- Created sitemap.xml and robots.txt
-- Added llms.txt for AI crawler context
-- Connected to ManageBuilding tenant portal
-
-## Useful Commands
+The pages are static. From this directory:
 
 ```bash
-# SSH to server
-ssh -p 65002 u582515363@82.29.199.16
-
-# Navigate to site
-cd ~/domains/neohiorent.com/public_html/
-
-# Download files to local
-scp -P 65002 -r u582515363@82.29.199.16:~/domains/neohiorent.com/public_html/* /home/john/projects/neohiorent.com/
-
-# Upload single file
-scp -P 65002 /home/john/projects/neohiorent.com/send-email.php u582515363@82.29.199.16:~/domains/neohiorent.com/public_html/
-
-# Upload all files
-scp -P 65002 -r /home/john/projects/neohiorent.com/* u582515363@82.29.199.16:~/domains/neohiorent.com/public_html/
+python3 -m http.server 8080
 ```
 
-## To-Do / Future Improvements
+Open [http://localhost:8080](http://localhost:8080).
 
-### PRIORITY - AppFolio Migration
-- [ ] **Get AppFolio URLs from Mike** (tenant portal, rentals, applications)
-- [ ] Update `available-rentals.html` with AppFolio listing URL
-- [ ] Update `tenants.html` with AppFolio pay rent/maintenance URLs
-- [ ] Update `index.html` if any portal links exist
-- [ ] Test all new links work correctly
-- [ ] Upload updated files to server
+To exercise the form handlers, use PHP's built-in server instead:
 
-### Other Tasks
-- [ ] Claim Google Business Profile (in progress)
-- [ ] Address 1-star Google review
-- [ ] Add testimonials/reviews section
-- [ ] Set up Google Analytics
-- [ ] Change contact form email back to Kim's after testing
-- [ ] Add more property photos
-- [ ] Consider adding blog for SEO
+```bash
+php -S localhost:8080
+```
 
-## Contact
+`contact.html` and `landlords.html` POST to `send-email.php`. The script validates the fields and, on success, returns JSON. Actual delivery depends on the machine's mail setup. The PHP built-in server usually has no mail transport, so a local submit can validate and still fail at `mail()`.
 
-NEO Rental Agent
-1927 Cooper Foster Park Rd
-Amherst, OH 44001
-Phone: (440) 240-8406
-Email: Kstrader@neorentalagent.com / Mallen@neorentalagent.com
+The contact form requires name, email, phone, a "I am a..." type, and a message. The landlord form requires name, email, phone, and interest, and also accepts property count, area, and a message. Both forms are addressed to `Kstrader@neorentalagent.com` inside `send-email.php`.
+
+## Layout
+
+```
+index.html
+landlords.html
+available-rentals.html
+tenants.html
+about.html
+contact.html
+faq.html
+property-management-*-ohio.html
+send-email.php
+css/styles.css
+js/main.js
+images/mike-allen.jpg
+robots.txt
+sitemap.xml
+llms.txt
+```
+
+## Notes
+
+`neo-rental-agent-logo.png` in the repository root is a saved HTML error page, not a PNG. No page links to that filename. The JSON-LD image URL points at `images/neo-rental-agent-logo.png`, and that file is not in this tree. The only photo checked in is `images/mike-allen.jpg`.
+
+`index.html.bak` is an earlier copy of the homepage. Nothing in the navigation links to it.
+
+## Built by
+
+[John Horn](https://github.com/classic079) built this website for NEO Rental Agent. Kim Strader and Mike Allen are the people named on the About page.

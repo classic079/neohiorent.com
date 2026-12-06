@@ -14,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Configuration
 $to_email = 'Kstrader@neorentalagent.com';
-$bcc_email = 'john@h8s.us';
 $site_name = 'NEO Rental Agent';
 
 // Get form data and sanitize
@@ -98,7 +97,6 @@ $email_body .= "Time: " . date('Y-m-d H:i:s') . "\n";
 // Email headers
 $headers = "From: noreply@neohiorent.com\r\n";
 $headers .= "Reply-To: $email\r\n";
-$headers .= "Bcc: $bcc_email\r\n";
 $headers .= "X-Mailer: PHP/" . phpversion();
 
 // Send email
