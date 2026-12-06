@@ -1,0 +1,41 @@
+# Secrets and local credentials. None of these belong in this repository.
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_dsa
+id_dsa.*
+id_ecdsa
+id_ecdsa.*
+id_ed25519
+id_ed25519.*
+*.ppk
+
+# Credential files
+.htpasswd
+.htpasswd.*
+auth.json
+credentials.json
+credentials.yml
+credentials.yaml
+secrets.json
+secrets.yml
+secrets.yaml
+*.secret
+service-account*.json
+
+# Editor and OS scratch files
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
